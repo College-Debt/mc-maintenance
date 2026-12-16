@@ -1,0 +1,31 @@
+services:
+  mc:
+    image: itzg/minecraft-server:latest
+    container_name: cdsmp
+    # ...
+
+  maintenance:
+    image: ghcr.io/college-debt/mc-maintenance:latest
+    container_name: cdsmp-restart
+    restart: unless-stopped
+    environment:
+      TZ: America/Los_Angeles
+      MC_CONTAINER_NAME: cdsmp
+      ENABLE_WHITELIST_SYNC: 'true'
+      ENABLE_DATAPACK_WATCH: 'true'
+      DATAPACK_REPO: College-Debt/resource-pack
+      DATAPACK_ASSET_NAME: datapack.zip
+      ENABLE_ROUTINE_RESTART: 'true'
+      RESTART_TIME: '11:00'
+      RESTART_COOLDOWN_SECONDS: '21600'
+      ENABLE_MODRINTH_PACK_SYNC: 'true'
+      MODRINTH_PACK_SYNC_MODE: on_start
+      MODRINTH_PACK_TARGETS: >-
+        tpehi7ww|datapack|true|^Dungeons and Taverns.*\.zip$,
+        2k6aLirX|datapack|false|^portfolio-.*\.zip$,
+        9eokjKUM|datapack|true|Resource Pack\.zip$
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - college-debt-smp_data:/data
+      - /home/ubuntu/Minecraft-SMP/.whitelist.env:/run/secrets/whitelist.env:ro
+      - /home/ubuntu/Minecraft-SMP/server-resource-pack-manager.json:/data/config/server-resource-pack-manager.json
