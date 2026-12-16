@@ -181,7 +181,8 @@ sync_modrinth_packs || RC=$?
 
 # 6. Routine scheduler cooldown check
 export ENABLE_ROUTINE_RESTART="true"
-export RESTART_TIME="$(date +'%H:%M')"
+RESTART_TIME="$(date +'%H:%M')"
+export RESTART_TIME
 export RESTART_COOLDOWN_SECONDS="21600"
 export LAST_SCHEDULED_DATE=""
 date -u +'%Y-%m-%dT%H:%M:%SZ' > "$MOCK_DOCKER_STARTED_AT_FILE"
